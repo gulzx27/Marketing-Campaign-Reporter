@@ -73,7 +73,13 @@ Refer to test-log.md for the test cases and results.
 Synthetic sample dataset created for academic project demonstration.
 
 ## 11. Deployment
-Live application link: To be added after Streamlit Cloud deployment.
+The project is deployed using Streamlit Community Cloud.
+
+**Live Application:** https://marketing-campaign-reporter-gmdq6znwgziyseht8x4cwg.streamlit.app/
+
+The application allows users to upload campaign CSV files, view performance KPIs, analyse charts, and generate AI-powered marketing reports.
+
+The Groq API key is securely configured using Streamlit Secrets.
 
 ## 12. Project Requirements
 - Minimum dataset size: 60 campaign records.
