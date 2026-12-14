@@ -192,9 +192,9 @@ if uploaded_file is not None:
 
                             campaign_info = (
                                 "BEST CAMPAIGNS:\n"
-                                + best[campaign_columns].to_string(index=False)
+                               + best[campaign_columns].to_string(index=False, na_rep="N/A")
                                 + "\n\nWORST CAMPAIGNS:\n"
-                                + worst[campaign_columns].to_string(index=False)
+                                + worst[campaign_columns].to_string(index=False, na_rep="N/A")
                             )
 
                             # Calculate channel results using Pandas
@@ -226,9 +226,8 @@ if uploaded_file is not None:
                                 )
                             ).round(2)
 
-                            channel_info = channel_data.to_string(index=False)
-
-                            # AI prompt
+                            channel_info = channel_data.to_string(index=False, na_rep="N/A")                          
+                              # AI prompt
                             prompt = f"""
 You are a marketing campaign analyst.
 
@@ -279,17 +278,21 @@ Treat all recommendations as suggestions, not guarantees.
                                 st.markdown(report)
 
                     
-                                # Extract slide outline
-                                heading_position = report.lower().find(
-                                    "five-slide review meeting outline"
+                               # Extract slide outline
+                                import re
+
+                                clean_report = report.replace("‑", "-").replace("–", "-").replace("—", "-")
+
+                                match = re.search(
+                                    r"FIVE-SLIDE\s+REVIEW\s+MEETING\s+OUTLINE",
+                                    clean_report,
+                                    re.IGNORECASE
                                 )
 
-                                if heading_position != -1:
-                                    slide_outline = report[heading_position:]
+                                if match:
+                                    slide_outline = clean_report[match.start():]
                                 else:
-                                    slide_outline = "Five-slide outline was not found."
-
-
+                                    slide_outline = "Five-slide outline was not found in the AI report."
                                 # Download full report
                                 st.download_button(
                                     label="📥 Download Full AI Report",
