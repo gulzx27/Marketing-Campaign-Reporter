@@ -151,20 +151,20 @@ if uploaded_file is not None:
 
                 if st.button("Generate AI Report"):
 
-                api_key = os.getenv("GROQ_API_KEY")
+                    api_key = os.getenv("GROQ_API_KEY")
 
-                if not api_key:
-                    try:
-                        api_key = st.secrets["GROQ_API_KEY"]
-                    except Exception:
-                        api_key = None
+                    if not api_key:
+                        try:
+                            api_key = st.secrets["GROQ_API_KEY"]
+                        except Exception:
+                            api_key = None
+
                     if not api_key:
                         st.error("Groq API key not found. Check your .env file.")
 
                     else:
                         try:
                             client = Groq(api_key=api_key)
-
                             # Find best and worst campaigns
                             best = df.dropna(
                                 subset=["Cost Per Conversion"]
