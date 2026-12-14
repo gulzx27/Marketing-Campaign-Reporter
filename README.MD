@@ -78,7 +78,6 @@ The project is deployed using Streamlit Community Cloud.
 **Live Application:** https://marketing-campaign-reporter-gmdq6znwgziyseht8x4cwg.streamlit.app/
 
 The application allows users to upload campaign CSV files, view performance KPIs, analyse charts, and generate AI-powered marketing reports.
-
 The Groq API key is securely configured using Streamlit Secrets.
 
 ## 12. Project Requirements
@@ -101,26 +100,29 @@ The prompt instructs the AI to:
 - Use only Pandas-calculated KPI values.
 ## 14. Prompt Improvement and Re-testing
 
-**Prompt change:** Added an instruction asking the AI to present budget recommendations as clear, easy-to-understand bullet points.
+**Original prompt:** Asked the AI to provide budget recommendations in paragraph format.
 
-**Re-testing:** Uploaded the same sample CSV and generated the AI report again.
+**Prompt improvement:** Added an instruction asking the AI to present budget recommendations as clear, easy-to-understand bullet points.
 
-**Result:** The updated report was generated after the prompt change. The improvement was tested to check the clarity and presentation of budget recommendations.
+**Re-testing:** Uploaded the same sample CSV and generated the AI report again using the updated prompt.
+
+**Result:** The updated AI report presented budget recommendations in bullet-point format, making them easier to read and understand.
 
 ## 15. Testing Results
 The application is tested for:
 - Valid CSV upload.
-- Missing columns.
+- Missing required columns.
 - Empty CSV files.
+- Invalid file types.
 - Zero impressions.
 - Zero clicks.
 - Zero conversions.
-- Zero conversions.
-- KPI calculations.
+- KPI calculations and sorting.
 - AI report generation.
-- Report downloads.
+- Full report download.
+- Five-slide outline download.
 
-Detailed test results are available in test-log.md.
+Detailed test results are available in `test-log.md`.
 ## 16. Manual KPI Verification
 
 The following calculations were verified manually using one campaign from the sample dataset.

@@ -5,7 +5,7 @@
 | 1 | Upload valid CSV | Data displayed | Data displayed successfully | Pass |
 | 2 | Upload empty CSV | Error displayed|Unable to read empty CSV file| Pass |
 | 3 | Missing campaign_id | Error displayed | Missing columns:campaign_id | Pass |
-| 4 | Missing channel | Error displayed | Missing | Pending |
+| 4 | Missing channel | Error displayed | Missing columns: channel | Pass |
 | 5 | Zero clicks | N/A for CTR-dependent KPIs | CTR = 0%, other dependent KPIs = N/A | Pass |
 | 6 | Zero impressions | N/A for CTR | CTR=N/A| Pass |
 | 7 | Zero spend | CPC and cost per conversion are zero when denominators are positive |CPC = 0, Cost per Conversion = 0  | Pass|
